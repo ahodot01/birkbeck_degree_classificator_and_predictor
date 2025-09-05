@@ -113,3 +113,7 @@ Degree classification: Upper Second (2:1)
 <p>
   This is an unofficial helper based on Birkbeck’s published rules. Always confirm results with your department or official transcript.
 </p>
+
+<h2>License</h2>
+<p><strong>License:</strong> PolyForm Noncommercial 1.0.0 (no commercial use). 
+For commercial licensing, contact <a href="mailto:s.selection@gmail.com">s.selection@gmail.com</a>.</p>
