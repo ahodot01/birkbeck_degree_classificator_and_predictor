@@ -136,7 +136,7 @@ def classify(df):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("\n")
-        print("THIS IS A PDF/REGEX BIRKBECK-ONLY DEGREE CLASSIFICATION PREDICTOR/CALCULATOR")
+        print("THIS IS A PDF/REGEX-BASED BIRKBECK-ONLY DEGREE CLASSIFICATOR")
         print("\nOpen your grades at bbk.ac.uk > (Login) > My records > My studies > (Expand) > Print > Save as PDF, Portrait, with custom scale ~52% (to fit on single page).")
         print("Make sure that yor PDF file saved to same folder as this regex_grades_analyzer.py file: For example, both on Desktop.")
         print("In case of REASSESMENT scenario (missing grade, 0, FR) algorithm will put 40% (40/100) as a capped pass mark.")
@@ -168,3 +168,4 @@ if __name__ == "__main__":
         print(f"Degree classification: {cls}")
 
         print("\n")
+
