@@ -39,9 +39,11 @@
     <strong>caps the module at 40</strong> (pass mark) and uses its credits.
   </li>
   <li>
-    <strong>Classification</strong>: Selects the best 105 L5 credits and best 105 L6 credits (greedy by mark).
-    <br />
-    Final % = <code>(Avg(L5) * 1 + Avg(L6) * 2) / 3</code>. Classes: First, Upper Second (2:1), Lower Second (2:2), Third.
+  <strong>Classification</strong>: Implements Birkbeck’s Common Award Scheme. For each completed L5/L6 module:
+  <em>Module Weight = Credit Weighting (15→0.5, 30→1.0, 60→2.0) × Level Weighting (L5→0.5, L6→1.0)</em>;
+  <em>Weighted Module Mark = Module Weight × Mark</em>.<br/>
+  Final % = <code>Σ(Weighted Module Marks) / Σ(Module Weights)</code>.<br/>
+  Bands: First ≥ 70, Upper Second (2:1) ≥ 60, Lower Second (2:2) ≥ 50, Third ≥ 40.
   </li>
 </ol>
 
