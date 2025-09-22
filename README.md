@@ -1,4 +1,5 @@
-<h1>Determination of Honours Classification for Birkbeck Students(PDF/Regex)</h1>
+<h1>Determination of Honours Classification</h1>
+<h1>For Birkbeck Students only</h1>
 
 <p>
   Small Python utility that reads a <strong>one-page PDF</strong> of your Birkbeck module list and predicts your
@@ -14,7 +15,7 @@
 <blockquote>
   Calculation reference: 
   <a href="https://www.bbk.ac.uk/documents/common-award-scheme-regulations-24-25.pdf" target="_blank" rel="noopener noreferrer">
-    Birkbeck, University of London, Common Awards Scheme, Regulations for Taught Programmes of Study 2024/25, pages 40-42
+    Birkbeck, University of London, Common Awards Scheme, 2024/25, pages 40-42
   </a>
 </blockquote>
 
