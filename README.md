@@ -1,5 +1,4 @@
 <h1>Determination of Honours Classification</h1>
-<h1>For Birkbeck Students only</h1>
 
 <p>
   Small Python utility that reads a <strong>one-page PDF</strong> of your Birkbeck module list and predicts your
@@ -9,7 +8,7 @@
 <ul>
   <li>Works from the “Print → Save as PDF” view of <em>My Studies</em>.</li>
   <li>Uses tolerant regex parsing (no OCR) and simple rules for re-assessment rows.</li>
-  <li>Implements Birkbeck’s weighting: <strong>best 105 credits at Level 5 (⅓)</strong> and <strong>best 105 credits at Level 6 (⅔)</strong>.</li>
+  <li>Calculates the final result using Birkbeck’s Common Award Scheme (CAS): for every completed Level-5/Level-6 module it applies <em>Module Weight = Credit Weighting × Level Weighting</em> (15→0.5, 30→1.0, 60→2.0; L5→0.5, L6→1.0) and returns <strong>Σ(weight × mark) / Σ(weight)</strong>.</li>
 </ul>
 
 <blockquote>
