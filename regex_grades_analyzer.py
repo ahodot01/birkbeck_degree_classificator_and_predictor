@@ -90,43 +90,46 @@ def parse(lines):
 
         # module name = block minus code / credit / mark / attempt number
         tmp = blk
-        for pat in (code_raw, cred_m.group(1),
-                    MARK.search(tail).group(0) if MARK.search(tail) else "",
-                    r'\b\d\b'):
+        for pat in (code_raw, cred_m.group(1), MARK.search(tail).group(0) if MARK.search(tail) else "", r'\b\d\b'):
             tmp = re.sub(pat, '', tmp, 1)
 
         # collapse tokens, remove table junk, then normalize
         name_tokens = [t for t in tmp.split() if t.upper() not in BAD]
         name = normalize_module_name(" ".join(name_tokens))
 
-        rows.append(dict(module=name, code=code,
-                         level=level, credits=credits, mark=mark))
+        rows.append(dict(module=name, code=code, level=level, credits=credits, mark=mark))
+    
     return pd.DataFrame(rows)
 
-# 105-credit selector + final class
+# Common Award Scheme Classifier --> https://www.bbk.ac.uk/documents/common-award-scheme-regulations-24-25.pdf
 def classify(df):
     if df.empty:
         return None, "no rows extracted"
 
-    def best105(sub):
-        need = 105; tot = wsum = 0
-        for _, r in sub.sort_values('mark', ascending=False).iterrows():
-            take = min(r.credits, need - tot)
-            tot += take;  wsum += take * r.mark
-            if tot == need:
-                break
-        return wsum / need if tot == need else None
+    # keep only L5/L6 rows
+    df = df[df["level"].isin([5, 6])].copy()
+    if df.empty:
+        return None, "no L5/L6 rows"
 
-    avg5 = best105(df[df.level == 5])
-    avg6 = best105(df[df.level == 6])
-    if None in (avg5, avg6):
-        return None, "Need ≥105 valid credits at BOTH Levels 5 & 6"
+    credit_w_map = {15: 0.5, 30: 1.0, 60: 2.0}
+    level_w_map  = {5: 0.5, 6: 1.0}
 
-    final = round((avg5 + 2 * avg6) / 3, 2)
+    df["credit_w"] = df["credits"].map(credit_w_map).fillna(0.0)
+    df["level_w"]  = df["level"].map(level_w_map).fillna(0.0)
+    df["mod_w"]    = df["credit_w"] * df["level_w"]
+    df["wmm"]      = df["mod_w"] * df["mark"]
+
+    tot_w = df["mod_w"].sum()
+    if tot_w == 0:
+        return None, "sum of weights is zero"
+
+    final = round(df["wmm"].sum() / tot_w, 2)
+
     cls = ("First-Class Honours"        if final >= 70 else
            "Upper Second-Class Honours (2:1)" if final >= 60 else
            "Lower Second-Class Honours (2:2)" if final >= 50 else
            "Third-Class Honours"        if final >= 40 else "Fail")
+
     return final, cls
 
 # main
@@ -163,4 +166,5 @@ if __name__ == "__main__":
     else:
         print(f"Final percentage: {pct:.2f} %")
         print(f"Degree classification: {cls}")
+
         print("\n")
