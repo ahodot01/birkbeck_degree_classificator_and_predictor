@@ -118,4 +118,4 @@ Degree classification: Upper Second (2:1)
 
 <h2>License</h2>
 <p><strong>License:</strong> PolyForm Noncommercial 1.0.0 (no commercial use). 
-For commercial licensing, contact <a href="mailto:s.selection@gmail.com">s.selection@gmail.com</a>.</p>
+For commercial licensing, contact <a href="mailto:a_hodotovics@proton.m">a_hodotovics@proton.me</a>.</p>
